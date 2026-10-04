@@ -313,7 +313,8 @@ error. `metrics` gives model calls, tokens and estimated cost (`null` when unkno
   illegal transition, near duplicate), run isolation, `/models` key safety, rate
   and concurrency limits, plus the contracts, lifecycle and seed data. The
   starter's infrastructure tests are kept.
-- **Public cases (live, gemini-3.1-flash-lite): 12/12 passed.** Details per case
+- **Public cases: 12/12 passed against the live Render deployment** (2026-10-04,
+  gemini-3.1-flash-lite; also 12/12 locally on 2026-10-03). Details per case
   (steps, tools, tokens, cost): `evaluation/public_results.json`. Typical runs used
   2–3 model calls, ~$0.0005–0.0016 per run.
 - **A real recovery seen live:** in the `invalid_agent_decision` case, Google
