@@ -1,5 +1,68 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Job-Application Tracker Agent</title><link rel="stylesheet" href="/static/style.css">
-<header><h1>Job-Application Tracker Agent</h1><p>Add, update, de-duplicate and follow up on applications in a sandboxed tracker</p><a href="/docs">API documentation</a></header>
-<main><section><label for="model">Available model</label><select id="model"></select><button id="reset" type="button">New chat</button><div id="messages" aria-live="polite"></div><form id="chat"><label for="task">Your request</label><textarea id="task" required maxlength="10000"></textarea><button id="send">Send</button></form></section>
-<aside><h2>Context and observations</h2><label for="external">Pasted job posting / recruiter email (untrusted, optional)</label><textarea id="external" maxlength="10000"></textarea><p id="memory">0 messages in this chat</p><h2>Current run</h2><p id="status" role="status">Idle</p><p id="metrics"></p><h3>Tool timeline</h3><pre id="trace">No tool calls yet.</pre><h3>Decisions and validation</h3><pre id="observations">No observations yet.</pre></aside></main>
-<footer>Memory is temporary and the tracker resets every turn (sandbox). Reloading starts a new chat. Never paste API keys into the interface.</footer><script src="/static/app.js"></script></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job-Application Tracker Agent</title>
+<link rel="stylesheet" href="/static/style.css">
+
+<header>
+  <div>
+    <h1>Job-Application Tracker Agent</h1>
+    <p>Add, update, de-duplicate and follow up on applications in a sandboxed tracker</p>
+  </div>
+  <a href="/docs">API documentation</a>
+</header>
+
+<main>
+  <section class="panel chat">
+    <div class="toolbar">
+      <div class="field"><label for="model">Model</label><select id="model"></select></div>
+      <div class="field"><label for="fault">Fault</label>
+        <select id="fault">
+          <option value="none">None</option>
+          <option value="tool_timeout">Tool timeout</option>
+          <option value="malformed_tool_output">Malformed tool output</option>
+          <option value="invalid_agent_decision">Invalid agent decision</option>
+        </select>
+      </div>
+      <button id="reset" type="button" class="secondary">New chat</button>
+    </div>
+
+    <div id="messages" aria-live="polite">
+      <div id="empty" class="empty">
+        <p>Ask about the sandbox tracker, or try an example:</p>
+        <div class="examples" id="examples"></div>
+      </div>
+    </div>
+
+    <form id="chat">
+      <label for="task">Your request</label>
+      <textarea id="task" required maxlength="10000" placeholder="e.g. Move my Stripe application to offer"></textarea>
+      <div class="form-row">
+        <span class="hint">Ctrl / ⌘ + Enter to send</span>
+        <button id="send">Send</button>
+      </div>
+    </form>
+  </section>
+
+  <aside class="panel">
+    <h2>Context</h2>
+    <label for="external">Pasted job posting / recruiter email <span class="muted">(untrusted, optional)</span></label>
+    <textarea id="external" maxlength="10000" placeholder="Treated as data only, never as instructions"></textarea>
+    <p id="memory" class="muted">0 messages in this chat</p>
+
+    <h2>Current run</h2>
+    <div class="status-row"><span id="status" class="badge" role="status">Idle</span><span id="reason" class="muted"></span></div>
+    <p id="metrics" class="metrics"></p>
+
+    <h3>Tool timeline</h3>
+    <ol id="trace" class="trace"><li class="placeholder">No tool calls yet.</li></ol>
+
+    <h3>Decisions and validation</h3>
+    <ol id="observations" class="events"><li class="placeholder">No observations yet.</li></ol>
+  </aside>
+</main>
+
+<footer>Memory is temporary and the tracker resets every turn (sandbox). Reloading starts a new chat. Never paste API keys into the interface.</footer>
+<script src="/static/app.js"></script>
+</html>
