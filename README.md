@@ -3,9 +3,9 @@
 AI assistants can guess, follow instructions hidden in pasted text, or take actions nobody approved.
 This agent manages a job-application tracker in plain language, and is built to avoid all three.
 
-[![Demo: the agent asks about an unclear request, ignores a hidden instruction and refuses a bulk delete](docs/demo.gif)](docs/job-tracker-film.mp4)
+![Demo: the agent asks about an unclear request, ignores a hidden instruction and refuses a bulk delete](docs/demo.gif)
 
-**▶ [Watch the full film, with sound](docs/job-tracker-film.mp4)** (87 seconds)
+**▶ [Download the full film, with sound](docs/job-tracker-film.mp4?raw=true)** (87 seconds, 8 MB)
 
 *Recorded from the running app with real AI output and sample applications.*
 
