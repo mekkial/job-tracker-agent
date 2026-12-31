@@ -1,4 +1,42 @@
-# Job-Application Tracker Agent — Agent Arena (Reliability Challenge)
+# Job Tracker Agent: an AI assistant that knows when to ask
+
+AI assistants can guess, follow instructions hidden in pasted text, or take actions nobody approved.
+This agent manages a job-application tracker in plain language, and is built to avoid all three.
+
+![Demo: the agent asks about an unclear request, ignores a hidden instruction and refuses a bulk delete](docs/demo.gif)
+
+*Recorded from the running app with real AI output and sample applications.*
+
+## What it does
+| You ask | It does |
+|---|---|
+| "Update my Google application" (there are three) | **Asks** which one |
+| Add a pasted job post with a hidden instruction | Adds the job and **ignores the instruction** |
+| "Email the recruiter now" | Writes the draft and **waits for approval** |
+| "Delete all my rejected applications" | **Refuses** and explains why |
+
+The model only proposes an action. Ordinary code checks it against fixed rules before anything runs, with limits on steps, time and retries. Every decision is shown in the interface.
+
+```mermaid
+flowchart LR
+    U[Your request] --> M[AI proposes one step] --> V{Valid and allowed?}
+    V -- invalid --> M
+    V -- unclear --> A[Ask you]
+    V -- needs approval --> P[Prepare and wait]
+    V -- not allowed --> X[Refuse]
+    V -- yes --> T[Run the tool] --> C[Check the result] --> M
+    M -- finished --> D[Reply]
+```
+
+**Built with** Python, FastAPI, LangChain, Gemini, Pydantic and Docker. 36 automated tests run without an API key.
+
+**My role:** solo project for a university course on agentic AI, built with help from AI coding tools.
+
+**Limits:** it works on sample data that resets on every request, and it never sends real email. The hosted demo is offline at the moment.
+
+---
+
+# Technical details
 
 ## Problem statement
 Job seekers juggle dozens of applications across portals, recruiter emails and

@@ -6,6 +6,7 @@ from app.agent import run_agent
 from app.config import settings
 from app.models import ArenaResponse
 log = logging.getLogger('arena')
+
 async def execute(request, history=None, model='unconfigured'):
     started = perf_counter()
     request = request.model_copy(deep=True)
